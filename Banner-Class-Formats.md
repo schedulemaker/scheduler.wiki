@@ -419,7 +419,7 @@ This is a case where there are no meeting times listed in Banner for the course.
 ```
 
 ## Meeting time(s) with no days or times
-The difference between this scenario and the one above is that there is an entry (or entries) for meeting times for the course, but they contain no days or times. This case is treated exactly the same as above by using `null`.
+The difference between this scenario and the one above is that there is an entry (or entries) for meeting times for the course, but they contain all `false` or `null` for days and times. This case is treated exactly the same as above by using `null`.
 ```
 {
   "id": 488743,
