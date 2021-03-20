@@ -1,6 +1,6 @@
 This page details a variety of different class formats that have been encountered in Banner and how they are handled by ScheduleMaker. Each format contains an actual sample `JSON` output from Banner as reference.
 
-# Conflicts with itself
+# Conflicts with self
 ## Multiple identical meeting times
 
 While I don't like to make assumptions when dealing with the raw data, this scenario really does look like a data entry error so I'm going to treat it as such. If there are multiple identical meeting times (start/end dates and times), the data will be cleaned up so that there is only 1 entry.
