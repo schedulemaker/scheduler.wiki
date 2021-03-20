@@ -43,8 +43,8 @@ While I don't like to make assumptions when dealing with the raw data, this scen
       "category": null,
       "class": "net.hedtech.banner.student.faculty.FacultyResultDecorator",
       "courseReferenceNumber": "38323",
-      "displayName": "Heather J. Burket",
-      "emailAddress": "tuf81465@temple.edu",
+      "displayName": "",
+      "emailAddress": "",
       "primaryIndicator": true,
       "term": "202003"
     }
@@ -238,8 +238,8 @@ Using this method of "chunking" or breaking up the regions of meeting times into
       "category": null,
       "class": "net.hedtech.banner.student.faculty.FacultyResultDecorator",
       "courseReferenceNumber": "37068",
-      "displayName": "Andrea Innamorati",
-      "emailAddress": "tuh42052@temple.edu",
+      "displayName": "",
+      "emailAddress": "",
       "primaryIndicator": true,
       "term": "202003"
     }
@@ -369,3 +369,145 @@ Using this method of "chunking" or breaking up the regions of meeting times into
 }
 ```
 
+# Lack of meeting times
+## No meeting times (empty array)
+This is a case where there are no meeting times listed in Banner for the course. In this scenario we simply use `null` for the meeting times in the database. Of note is also the fact that there is no instructor here (also set to `null`).
+```
+{
+  "id": 548650,
+  "term": "202003",
+  "termDesc": "2020 Spring",
+  "courseReferenceNumber": "42784",
+  "partOfTerm": "1",
+  "courseNumber": "3386",
+  "subject": "CHP",
+  "subjectDescription": "Coll Publ Health &amp; Social Work",
+  "sequenceNumber": "001",
+  "campusDescription": "Main",
+  "scheduleTypeDescription": "Internship",
+  "courseTitle": "Diamond Peer Teachers - Internship II",
+  "creditHours": null,
+  "maximumEnrollment": 1,
+  "enrollment": 1,
+  "seatsAvailable": 0,
+  "waitCapacity": 0,
+  "waitCount": 0,
+  "waitAvailable": 0,
+  "crossList": "PL",
+  "crossListCapacity": 37,
+  "crossListCount": 35,
+  "crossListAvailable": 2,
+  "creditHourHigh": null,
+  "creditHourLow": 1,
+  "creditHourIndicator": null,
+  "openSection": false,
+  "linkIdentifier": null,
+  "isSectionLinked": false,
+  "subjectCourse": "CHP3386",
+  "faculty": [],
+  "meetingsFaculty": [],
+  "reservedSeatSummary": null,
+  "sectionAttributes": [],
+  "bookstores": [
+    {
+      "url": "https://prd-wlssb.temple.edu/prod8/szp_reg_bookstore.p_ShowBookStoreLink_LuC?term_in=202003&amp;camp_in=MN&amp;dept_in=CHP&amp;crse_in=3386&amp;sect_in=001",
+      "label": "View Course Materials"
+    }
+  ],
+  "feeAmount": null
+}
+```
+
+## Meeting time(s) with no days or times
+The difference between this scenario and the one above is that there is an entry (or entries) for meeting times for the course, but they contain no days or times. This case is treated exactly the same as above by using `null`.
+```
+{
+  "id": 488743,
+  "term": "202003",
+  "termDesc": "2020 Spring",
+  "courseReferenceNumber": "32051",
+  "partOfTerm": "1",
+  "courseNumber": "5182",
+  "subject": "AS",
+  "subjectDescription": "Actuarial Science",
+  "sequenceNumber": "002",
+  "campusDescription": "Main",
+  "scheduleTypeDescription": "Independent Study",
+  "courseTitle": "Independent Study",
+  "creditHours": 3,
+  "maximumEnrollment": 1,
+  "enrollment": 0,
+  "seatsAvailable": 1,
+  "waitCapacity": 0,
+  "waitCount": 0,
+  "waitAvailable": 0,
+  "crossList": null,
+  "crossListCapacity": null,
+  "crossListCount": null,
+  "crossListAvailable": null,
+  "creditHourHigh": 6,
+  "creditHourLow": 1,
+  "creditHourIndicator": "TO",
+  "openSection": true,
+  "linkIdentifier": null,
+  "isSectionLinked": false,
+  "subjectCourse": "AS5182",
+  "faculty": [
+    {
+      "bannerId": "911215277",
+      "category": null,
+      "class": "net.hedtech.banner.student.faculty.FacultyResultDecorator",
+      "courseReferenceNumber": "32051",
+      "displayName": "",
+      "emailAddress": "",
+      "primaryIndicator": true,
+      "term": "202003"
+    }
+  ],
+  "meetingsFaculty": [
+    {
+      "category": "01",
+      "class": "net.hedtech.banner.student.schedule.SectionSessionDecorator",
+      "courseReferenceNumber": "32051",
+      "faculty": [],
+      "meetingTime": {
+        "beginTime": null,
+        "building": null,
+        "buildingDescription": null,
+        "campus": null,
+        "campusDescription": null,
+        "category": "01",
+        "class": "net.hedtech.banner.general.overall.MeetingTimeDecorator",
+        "courseReferenceNumber": "32051",
+        "creditHourSession": 3,
+        "endDate": "05/06/2020",
+        "endTime": null,
+        "friday": false,
+        "hoursWeek": 0,
+        "meetingScheduleType": "IS",
+        "meetingType": "NCLS",
+        "meetingTypeDescription": "Non class meeting",
+        "monday": false,
+        "room": null,
+        "saturday": false,
+        "startDate": "01/13/2020",
+        "sunday": false,
+        "term": "202003",
+        "thursday": false,
+        "tuesday": false,
+        "wednesday": false
+      },
+      "term": "202003"
+    }
+  ],
+  "reservedSeatSummary": null,
+  "sectionAttributes": [],
+  "bookstores": [
+    {
+      "url": "https://prd-wlssb.temple.edu/prod8/szp_reg_bookstore.p_ShowBookStoreLink_LuC?term_in=202003&amp;camp_in=MN&amp;dept_in=AS&amp;crse_in=5182&amp;sect_in=002",
+      "label": "View Course Materials"
+    }
+  ],
+  "feeAmount": null
+}
+```
